@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maafin Aku Yah 🥺</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffd6e7;
+            font-family: 'Nunito', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ── Floating hearts background ── */
+        .bg-hearts {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-heart {
+            position: absolute;
+            bottom: -60px;
+            font-size: 24px;
+            opacity: 0;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(-10deg) scale(0.8);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.25;
+            }
+
+            90% {
+                opacity: 0.15;
+            }
+
+            100% {
+                transform: translateY(-110vh) rotate(20deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* ── Card ── */
+        .card {
+            position: relative;
+            z-index: 2;
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 44px 40px 40px;
+            width: 360px;
+            text-align: center;
+            box-shadow:
+                0 2px 0 #f48fb1,
+                0 6px 32px rgba(214, 51, 132, 0.14);
+        }
+
+        /* ── Emoji ── */
+        .emoji {
+            font-size: 64px;
+            display: block;
+            margin-bottom: 16px;
+            animation: wobble 2.4s ease-in-out infinite;
+            transform-origin: center bottom;
+        }
+
+        @keyframes wobble {
+
+            0%,
+            100% {
+                transform: rotate(-4deg);
+            }
+
+            50% {
+                transform: rotate(4deg);
+            }
+        }
+
+        /* ── Text ── */
+        .title {
+            font-size: 24px;
+            font-weight: 900;
+            color: #c2185b;
+            margin-bottom: 6px;
+            transition: all 0.25s ease;
+            line-height: 1.3;
+        }
+
+        .subtitle {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #f06292;
+            margin-bottom: 32px;
+            opacity: 0.75;
+        }
+
+        /* ── Counter ── */
+        .counter {
+            font-size: 12px;
+            font-weight: 700;
+            color: #f48fb1;
+            margin-top: 18px;
+            min-height: 18px;
+        }
+
+        /* ── Buttons ── */
+        .btn-row {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 50px;
+            padding: 13px 30px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            font-family: 'Nunito', sans-serif;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .btn-ya {
+            background: linear-gradient(135deg, #f06292 0%, #e91e8c 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 16px rgba(233, 30, 140, 0.30);
+        }
+
+        .btn-ya:hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 22px rgba(233, 30, 140, 0.40);
+        }
+
+        .btn-ya:active {
+            transform: scale(0.97);
+        }
+
+        .btn-tidak {
+            background: #fff0f5;
+            color: #e91e8c;
+            border: 2px solid #f8bbd0;
+        }
+
+        .btn-tidak:hover {
+            background: #fce4ec;
+            border-color: #f48fb1;
+        }
+
+        /* ── Success state ── */
+        .success-content {
+            display: none;
+        }
+
+        .success-content .emoji {
+            animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(0.3) rotate(-15deg);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .success-msg {
+            font-size: 22px;
+            font-weight: 900;
+            color: #c2185b;
+            margin-bottom: 8px;
+        }
+
+        .success-sub {
+            font-size: 14px;
+            font-weight: 600;
+            color: #e91e8c;
+            opacity: 0.75;
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        /* ── WhatsApp button ── */
+        .btn-wa {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            background: #25D366;
+            color: #ffffff;
+            border: none;
+            border-radius: 50px;
+            padding: 14px 28px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            font-family: 'Nunito', sans-serif;
+            box-shadow: 0 4px 16px rgba(37, 211, 102, 0.32);
+            text-decoration: none;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .btn-wa:hover {
+            transform: scale(1.07);
+            box-shadow: 0 6px 22px rgba(37, 211, 102, 0.42);
+        }
+
+        .btn-wa svg {
+            flex-shrink: 0;
+        }
+
+        /* ── Confetti ── */
+        .confetti-piece {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            pointer-events: none;
+            z-index: 999;
+            opacity: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Floating hearts background -->
+    <div class="bg-hearts" id="bgHearts"></div>
+
+    <!-- Main card -->
+    <div class="card" id="mainCard">
+
+        <!-- Initial state -->
+        <div class="initial-content" id="initialContent">
+            <span class="emoji" id="mainEmoji">🥺</span>
+            <p class="title" id="mainTitle">Maafin aku yah?</p>
+            <p class="subtitle" id="mainSub">Aku serius minta maaf 💗</p>
+            <div class="btn-row">
+                <button class="btn btn-ya" id="btnYa">Ya 💕</button>
+                <button class="btn btn-tidak" id="btnTidak">Tidak</button>
+            </div>
+            <p class="counter" id="counter"></p>
+        </div>
+
+        <!-- Success state -->
+        <div class="success-content" id="successContent">
+            <span class="emoji">🥰</span>
+            <p class="success-msg">Makasih udah maafin aku~</p>
+            <p class="success-sub">
+                Kamu emang yang terbaik buat aku 💖<br>
+                Aku sayang kamu banget, forever!
+            </p>
+            <a class="btn-wa" id="btnWa" href="#" target="_blank">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+                    <path
+                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.940 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.570-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.480-8.413z" />
+                </svg>
+                Chat di WhatsApp
+            </a>
+        </div>
+
+    </div>
+
+    <script>
+        /* ── CONFIG — ganti ini ── */
+        const WA_NUMBER = '6285248332087'; // Ganti dengan nomor WA pacarmu
+        const WA_MESSAGE = 'Hai sayang! Aku udah maafin kamu kok, tapi tetep harus lebih sayang aku yaa 🥰💕';
+
+        /* ── Setup WA link ── */
+        document.getElementById('btnWa').href =
+            'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(WA_MESSAGE);
+
+        /* ── Floating hearts ── */
+        const heartEmojis = ['💕', '💖', '💗', '💓', '🩷', '💝', '✨'];
+        const bgHearts = document.getElementById('bgHearts');
+        for (let i = 0; i < 18; i++) {
+            const el = document.createElement('span');
+            el.className = 'bg-heart';
+            el.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+            el.style.left = Math.random() * 100 + '%';
+            el.style.fontSize = (16 + Math.random() * 22) + 'px';
+            const dur = 7 + Math.random() * 8;
+            el.style.animationDuration = dur + 's';
+            el.style.animationDelay = (-Math.random() * dur) + 's';
+            bgHearts.appendChild(el);
+        }
+
+        /* ── Tidak logic ── */
+        let tidakCount = 0;
+
+        const funnyTitles = [
+            'Ih jangan kabur dong 🥺',
+            'Maafin aku pleasee~',
+            'Kok tega sih 😭',
+            'Yakin nih? Hehe 🙈',
+            'Jangan gitu dong sayang...',
+            'Aku janji ga ngulangin!',
+            'Sekali lagi yah 😢',
+            'Yakin banget nih?? 🥺',
+            'Kamu jahat deh 😭',
+            'Oke fine... aku nunggu 💔',
+        ];
+
+        const funnyEmojis = ['🥺', '😭', '😢', '🙈', '😿', '💔', '😩', '🤧', '😔', '🫠'];
+
+        const btnTidak = document.getElementById('btnTidak');
+        const counter = document.getElementById('counter');
+
+        btnTidak.addEventListener('click', function () {
+            tidakCount++;
+
+            /* Update title & emoji */
+            if (tidakCount <= funnyTitles.length) {
+                document.getElementById('mainTitle').textContent = funnyTitles[tidakCount - 1];
+                document.getElementById('mainEmoji').textContent = funnyEmojis[Math.min(tidakCount - 1, funnyEmojis.length - 1)];
+            }
+
+            /* Show counter after 2 clicks */
+            if (tidakCount > 1) {
+                counter.textContent = tidakCount + 'x kabur 😂';
+            }
+
+            /* Move button to random position */
+            const maxX = window.innerWidth - btnTidak.offsetWidth - 24;
+            const maxY = window.innerHeight - btnTidak.offsetHeight - 24;
+            const rx = Math.max(12, Math.floor(Math.random() * maxX));
+            const ry = Math.max(12, Math.floor(Math.random() * maxY));
+
+            btnTidak.style.position = 'fixed';
+            btnTidak.style.left = rx + 'px';
+            btnTidak.style.top = ry + 'px';
+            btnTidak.style.zIndex = '100';
+        });
+
+        /* ── Ya logic ── */
+        document.getElementById('btnYa').addEventListener('click', function () {
+            spawnConfetti();
+            /* Reset Tidak button if it was floating */
+            btnTidak.style.display = 'none';
+            setTimeout(() => {
+                document.getElementById('initialContent').style.display = 'none';
+                document.getElementById('successContent').style.display = 'block';
+            }, 250);
+        });
+
+        /* ── Confetti ── */
+        function spawnConfetti() {
+            const colors = ['#f06292', '#e91e8c', '#f48fb1', '#ff80ab', '#fff176', '#80deea', '#ffcc02', '#a5d6a7', '#ce93d8'];
+            for (let i = 0; i < 55; i++) {
+                const el = document.createElement('div');
+                el.className = 'confetti-piece';
+                el.style.background = colors[Math.floor(Math.random() * colors.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.top = (30 + Math.random() * 40) + 'vh';
+                el.style.width = (7 + Math.random() * 9) + 'px';
+                el.style.height = (7 + Math.random() * 9) + 'px';
+                el.style.borderRadius = Math.random() > 0.5 ? '50%' : '3px';
+                document.body.appendChild(el);
+                el.animate([
+                    { opacity: 1, transform: 'translateY(0) rotate(0deg) scale(1)' },
+                    { opacity: 0, transform: `translateY(-${100 + Math.random() * 140}px) translateX(${(Math.random() - 0.5) * 80}px) rotate(${Math.random() * 540}deg) scale(0.4)` }
+                ], {
+                    duration: 900 + Math.random() * 700,
+                    delay: Math.random() * 350,
+                    easing: 'ease-out',
+                    fill: 'forwards'
+                });
+                setTimeout(() => el.remove(), 1800);
+            }
+        }
+    </script>
+</body>
+
+</html>
